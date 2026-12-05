@@ -1,0 +1,7 @@
+# CA-D-013 (cli90): weekly updates for the GitHub Actions this repository uses, as in trooth-openapi.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
