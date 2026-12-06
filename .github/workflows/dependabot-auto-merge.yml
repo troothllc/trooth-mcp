@@ -1,19 +1,24 @@
-# Turns on auto-merge (merge commit) for every Dependabot pull request, so it merges by itself once the
-# required "CI passed" check passes, like every other pull request here. Same workflow as trooth-openapi
-# (2026-11-27); GitHub's documented pattern: docs.github.com, "Automating Dependabot with GitHub Actions".
+# Dependabot auto-merge (founder direction 2026-12-06: no pull request should wait for a click).
+# A Dependabot pull request is set to merge itself, with a merge commit, once every required check passes;
+# where main takes changes through a merge queue, this puts it in the queue. A major version change waits
+# for a person, because it can change behaviour. Nothing is checked out and no pull request code runs here.
 name: Dependabot auto-merge
-on: pull_request
+on: pull_request_target
 permissions:
   contents: write
   pull-requests: write
 jobs:
-  auto-merge:
-    name: Dependabot auto-merge
+  automerge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository_owner == 'troothllc'
     steps:
-      - name: Turn on auto-merge
-        run: gh pr merge --auto --merge "$PR_URL"
+      - name: Merge when the checks pass (minor and patch; a major waits for a person)
         env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -eu
+          majors="$(printf '%s\n' "$TITLE" | grep -oE 'from v?[0-9]+(\.[0-9]+)* to v?[0-9]+' | awk '{f=$2; t=$4; sub(/^v/,"",f); sub(/^v/,"",t); split(f,a,"."); if (a[1]+0 != t+0) print}' || true)"
+          if [ -n "$majors" ]; then echo "A major version change waits for a person: $majors"; exit 0; fi
+          gh pr merge --auto --merge "$PR_URL"
