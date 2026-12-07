@@ -2,8 +2,10 @@
 # A Dependabot pull request is set to merge itself, with a merge commit, once every required check passes;
 # where main takes changes through a merge queue, this puts it in the queue. A major version change waits
 # for a person, because it can change behaviour. Nothing is checked out and no pull request code runs here.
+# pull_request, as GitHub's own Dependabot example uses (public repositories refuse pull_request_target by
+# default); a Dependabot run gets the writes the job declares below.
 name: Dependabot auto-merge
-on: pull_request_target
+on: pull_request
 # Nothing at the top (OpenSSF Scorecard Token-Permissions): the one job declares the two writes GitHub asks for
 # to set auto-merge on a pull request, and only for Dependabot's own pull requests.
 permissions: {}
