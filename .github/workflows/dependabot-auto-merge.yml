@@ -4,13 +4,17 @@
 # for a person, because it can change behaviour. Nothing is checked out and no pull request code runs here.
 name: Dependabot auto-merge
 on: pull_request_target
-permissions:
-  contents: write
-  pull-requests: write
+# Nothing at the top (OpenSSF Scorecard Token-Permissions): the one job declares the two writes GitHub asks for
+# to set auto-merge on a pull request, and only for Dependabot's own pull requests.
+permissions: {}
 jobs:
   automerge:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Merge when the checks pass (minor and patch; a major waits for a person)
         env:
