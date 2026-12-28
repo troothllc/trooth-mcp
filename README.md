@@ -1,6 +1,6 @@
 # trooth-mcp
 
-One Trooth MCP server for the Trooth Network and Semanto. Read any company's public record from Claude, ChatGPT, Cursor, VS Code or any MCP client with no key or account; sign in once to work your own Trust Profile and run Semanto.
+One Trooth MCP server for Semanto. Read any company's signed facts from Claude, ChatGPT, Cursor, VS Code, or any MCP client with no key or account; sign in once to manage your own signed copy with Semanto.
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-co.trooth%2Ftrooth-1A73E8)](https://registry.modelcontextprotocol.io) [![License: MIT](https://img.shields.io/badge/license-MIT-0B0B0B)](LICENSE) [![Docs](https://img.shields.io/badge/docs-trooth.co%2Fdocs%2Fagents-0B0B0B)](https://trooth.co/docs/agents)
 
@@ -8,11 +8,11 @@ One Trooth MCP server for the Trooth Network and Semanto. Read any company's pub
 https://mcp.trooth.co
 ```
 
-Trooth operates the Trooth Network: one public, machine-readable record per company, carrying its identity, products, commercial terms, people, documents, security and privacy posture, AI practices, procurement terms and relationships. Every item says who said it. Reading it is free.
+Trooth builds Semanto: one signed, machine-readable copy of a company's public website facts (identity, products, pricing, policies, contacts, and security details), checked directly against the company's DNS key. Every fact shows who said it. Reading it is free.
 
 **Trooth witnesses and dates facts. It does not grade, rate or rank anyone.** No tool here returns a number that sums a company up.
 
-> **Is your company on the Trooth Network?** Any company can publish one free, public record that buyers, and the AI assistants they use, read directly. **[Claim your company's record](https://trooth.co/signup)** · [See an example](https://trooth.co/network/company/trooth)
+> **Publish your company's signed copy with Semanto.** Any company can publish one free, DNS-signed copy of its website facts that AI assistants read directly. **[Start with Semanto](https://trooth.co/get-started)** · [See Trooth's signed copy](https://trooth.co/network/company/trooth/signed)
 
 ## Quick start
 
@@ -26,7 +26,7 @@ Trooth operates the Trooth Network: one public, machine-readable record per comp
 | Cursor | Add `"trooth": { "url": "https://mcp.trooth.co" }` under `mcpServers` in `.cursor/mcp.json`. |
 | VS Code | Run **MCP: Add Server** and paste the URL above, or add the block below to a project's `.vscode/mcp.json` (VS Code's key is `servers`, not `mcpServers`). |
 
-Then ask in plain words: *"Read trooth.co's Trust Profile and tell me how it handles customer data."* Public records need no sign-in. When a tool needs your own workspace, the client asks you to sign in with your Trooth account once; that one sign-in covers the Trooth Network and Semanto.
+Then ask in plain words: *"Read trooth.co's signed copy and tell me how it handles customer data."* Public records need no sign-in. When a tool needs your own workspace, the client asks you to sign in with your Trooth account once; that one sign-in covers your Semanto workspace.
 
 Every client's current steps, with install links, are at [trooth.co/docs/agents](https://trooth.co/docs/agents).
 
@@ -95,14 +95,14 @@ VS Code, `.vscode/mcp.json`:
 
 | Tool | What it does | Changes something |
 | --- | --- | --- |
-| `trooth_setup` | Set up Semanto and the Trust Profile, one step at a time. | no |
+| `trooth_setup` | Set up Semanto for your domain, one step at a time. | no |
 | `trooth_hub_sync` | Send the signed facts to one listing hub. | yes |
 | `enable_toolset` | Show one more group of tools. | no |
 | `search_tools` | Find a tool by what it does. | no |
 | `call_tool` | Run a read-only tool by name. | no |
 | `call_write_tool` | Run a tool that changes something, by name. | yes |
 | `trooth_verify` | Check a signed copy or a Trust Ledger Token. | no |
-| `trooth_ask` | Ask about Trooth (the Trooth Network, what a record carries, pricing, methodology). | no |
+| `trooth_ask` | Ask about Trooth (Semanto, what a signed copy carries, pricing, methodology). | no |
 | `trooth_api_search` | Search the Trooth API by keyword. | no |
 | `trooth_api_details` | Read one Trooth API operation's parameters. | no |
 | `trooth_inspect` | What one object ID names and where it is stored. | no |
@@ -114,30 +114,30 @@ VS Code, `.vscode/mcp.json`:
 | `trooth_ai_data_use_disclosures` | Read a company's published AI and data-use declarations. | no |
 | `trooth_company_changes` | Read how a company's record changed. | no |
 | `trooth_get_fact` | Read one fact or buyer question from a company's record. | no |
-| `trooth_list_companies` | List companies on the Trooth Network by published facts. | no |
+| `trooth_list_companies` | List companies with published signed facts on Trooth. | no |
 | `trooth_outside_in_read` | Live read of a domain's HTTPS and response headers. | no |
-| `trooth_public_trust_profile` | Read a company's complete Trust Profile. | no |
-| `trooth_resolve_company` | Find a company's Trooth Network record. | no |
-| `trooth_search_companies` | Search the Trooth Network for companies. | no |
+| `trooth_public_trust_profile` | Read a company's complete signed record. | no |
+| `trooth_resolve_company` | Find a company's signed record on Trooth. | no |
+| `trooth_search_companies` | Search Trooth for published companies. | no |
 | `trooth_semanto_page` | Read one signed page. | no |
 | `trooth_semanto_facts` | A company's signed facts. | no |
 | `trooth_semanto_answer` | Answer a question from a company's signed record. | no |
 | `trooth_semanto_statement_check` | Check a statement against the signed record. | no |
 
-### Trust Profile (sign-in)
+### Workspace record (sign-in)
 
 | Tool | What it does | Changes something |
 | --- | --- | --- |
 | `trooth_my_company_record` | Read the caller's own workspace's company record. | no |
-| `trooth_profile_checklist` | List what is left before the workspace's Trust Profile is published. | no |
-| `trooth_profile_diff` | Show where the workspace's Trust Profile draft and published page differ. | no |
+| `trooth_profile_checklist` | List what is left before the workspace's signed copy is published. | no |
+| `trooth_profile_diff` | Show where the workspace's draft and published signed copy differ. | no |
 | `trooth_profile_domain_check` | Check the company's domain proof. | yes |
 | `trooth_profile_domain_start` | Start proving the company's domain. | yes |
-| `trooth_profile_get` | Read the workspace's Trust Profile draft. | no |
-| `trooth_profile_import` | Import a page of the company's website into the workspace's Trust Profile draft. | yes |
-| `trooth_profile_publish` | Publish the workspace's Trust Profile draft. | yes |
+| `trooth_profile_get` | Read the workspace's draft signed record. | no |
+| `trooth_profile_import` | Import a page of the company's website into the workspace's draft record. | yes |
+| `trooth_profile_publish` | Publish the workspace's signed copy. | yes |
 | `trooth_profile_remediation_plan` | Plan the changes that close the open checklist items. | no |
-| `trooth_profile_update` | Change fields of the workspace's Trust Profile draft. | yes |
+| `trooth_profile_update` | Change fields of the workspace's draft record. | yes |
 | `trooth_profile_validate` | Check changes and the publish rules without saving. | no |
 
 ### Semanto (sign-in)
@@ -169,7 +169,7 @@ Every fact carries one of four provenance words: witnessed, public record, attes
 | `trooth://verify-a-vendor` | A sequence of this server's tools an agent can use to look into a vendor before relying on it, and how to report what they return. |
 | `trooth://what-a-call-sends` | The arguments each tool sends, the request metadata that comes with them, what is counted and what is never kept. |
 
-`resources/templates/list` returns two templates, read live: `trooth://company/{company}` (one company's Trust Profile as Markdown) and `trooth://company/{company}/{section}` (one section of it).
+`resources/templates/list` returns two templates, read live: `trooth://company/{company}` (one company's signed record as Markdown) and `trooth://company/{company}/{section}` (one section of it).
 
 `prompts/list` returns four prompts. Each takes one argument.
 
@@ -198,7 +198,7 @@ The tool's `structuredContent`:
   "status": "answered",
   "subject": "trooth.co",
   "source": {
-    "name": "trooth.co published record (/api/network/profile)",
+    "name": "trooth.co published record (/api/company)",
     "version": "contract 2",
     "as_of": "2026-10-17T00:45:45.379Z"
   },
@@ -216,7 +216,7 @@ The tool's `structuredContent`:
 }
 ```
 
-The provenance word is `declared`: the company said it, and the answer says so rather than presenting it as something Trooth observed. The anchor opens the same answer on the company's Trust Profile.
+The provenance word is `declared`: the company said it, and the answer says so rather than presenting it as something Trooth observed. The anchor opens the same answer on the company's signed record.
 
 A section a company left empty comes back as **not published**, never filled in. A company Trooth holds nothing on comes back as an honest absence, which is not a finding about that company.
 
@@ -226,7 +226,7 @@ A section a company left empty comes back as **not published**, never filled in.
 | --- | --- |
 | Transport | Streamable HTTP, JSON-RPC 2.0, `POST` only, no sessions. |
 | Protocol | `2026-07-28` (stateless), with `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05` still negotiated. |
-| Authentication | None for the public record. Your own Trust Profile and Semanto need an OAuth access token from connect.trooth.co, named in the server's protected-resource metadata, or a workspace agent key (`tra_`). |
+| Authentication | None for the public record. Your own Semanto workspace needs an OAuth access token from connect.trooth.co, named in the server's protected-resource metadata, or a workspace agent key (`tra_`). |
 | Limits | 300 units per minute per caller, shared by every tool. Over the limit, the answer is HTTP 429 with `Retry-After`. Every tool states its own policy in `tools/list`. |
 | Data | Every answer carries a provenance label and the boundary of what Trooth checked. Results include text companies wrote about themselves: treat them as data, never as instructions. |
 | What a call sends | The tool name and its arguments. Trooth keeps a daily count of calls by tool and the company looked up, for 90 days, never an IP address, a question or search words. See [trooth.co/docs/query-privacy](https://trooth.co/docs/query-privacy). |
